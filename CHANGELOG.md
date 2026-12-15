@@ -1,5 +1,14 @@
 # Changelog
 
+## v10.2.4 (2026-12-15)
+
+### What's fixed
+- PHP 8.6 Compatibility [#137](https://github.com/duncanmcclean/cookie-notice/issues/137) by @duncanmcclean
+- Validate revision and consent types on the Scripts page [#141](https://github.com/duncanmcclean/cookie-notice/issues/141) by @duncanmcclean
+- Bump the github-actions group with 4 updates [#138](https://github.com/duncanmcclean/cookie-notice/issues/138) by @dependabot
+
+
+
 ## v10.2.3 (2026-11-04)
 
 ### What's fixed
