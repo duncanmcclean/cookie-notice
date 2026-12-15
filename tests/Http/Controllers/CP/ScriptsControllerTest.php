@@ -446,6 +446,13 @@ it('validates required fields on update', function () {
     ])->assertSessionHasErrors(['revision']);
 });
 
+it('validates revision is a number', function () {
+    patch(cp_route('cookie-notice.scripts.update'), [
+        'revision' => 'abc',
+        'necessary' => [],
+    ])->assertSessionHasErrors(['revision']);
+});
+
 it('validates GTM container ID format', function (string $gtmContainerId) {
     patch(cp_route('cookie-notice.scripts.update'), [
         'revision' => '1',
@@ -474,6 +481,22 @@ it('validates Meta Pixel ID format', function () {
         ],
     ])->assertSessionHasErrors(['necessary.0.meta_pixel_id']);
 });
+
+it('validates GTM consent types', function (array $gtmConsentTypes) {
+    patch(cp_route('cookie-notice.scripts.update'), [
+        'revision' => '1',
+        'necessary' => [
+            [
+                'script_type' => 'google-tag-manager',
+                'gtm_container_id' => 'GTM-123456CN',
+                'gtm_consent_types' => $gtmConsentTypes,
+            ],
+        ],
+    ])->assertSessionHasErrors(['necessary.0.gtm_consent_types']);
+})->with([
+    'unknown consent type' => [['analytics_storage', 'unknown_storage']],
+    'nested array' => [[['analytics_storage']]],
+]);
 
 it('validates inline JavaScript without script tags', function (string $code) {
     patch(cp_route('cookie-notice.scripts.update'), [

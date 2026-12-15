@@ -23,7 +23,7 @@ class Scripts
 
     public static function revision(): int
     {
-        return Arr::get(static::data(), 'revision', 0);
+        return (int) Arr::get(static::data(), 'revision', 0);
     }
 
     public static function scripts(): array

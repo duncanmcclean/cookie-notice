@@ -203,6 +203,15 @@ it('gets the revision', function () {
     expect(Scripts::revision())->toBe(5);
 });
 
+it('gets the revision when it was saved without being a number', function () {
+    Addon::get('duncanmcclean/cookie-notice')
+        ->settings()
+        ->set(['default' => ['revision' => 'abc']])
+        ->save();
+
+    expect(Scripts::revision())->toBe(0);
+});
+
 it('gets the scripts', function () {
     Addon::get('duncanmcclean/cookie-notice')
         ->settings()

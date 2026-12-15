@@ -78,6 +78,8 @@ You can also configure the "Revision" of your scripts. This is particularly usef
 
 To access the "Manage Scripts" page, users will need the `manage scripts` permission.
 
+Anyone with this permission can add any script to your website, so only give it to users you trust.
+
 ### Via code
 
 The recommended way to load JavaScript based on the user's consent is by adding `type="text/plain" data-consent-group="analytics"` to any `<script>` tags:

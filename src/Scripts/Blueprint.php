@@ -23,7 +23,7 @@ class Blueprint
                                         'type' => 'text',
                                         'display' => __('Revision'),
                                         'instructions' => __('When you add or update scripts, you should increment this number so users are prompted to re-consent.'),
-                                        'validate' => ['required'],
+                                        'validate' => ['required', 'integer'],
                                         'default' => '1',
                                     ],
                                 ],
@@ -76,7 +76,7 @@ class Blueprint
                                                 'inline' => true,
                                                 'default' => ['ad_storage', 'ad_user_data', 'ad_personalization', 'analytics_storage'],
                                                 'if' => ['script_type' => 'equals google-tag-manager'],
-                                                'validate' => ['array'],
+                                                'validate' => ['array', 'in:ad_storage,ad_user_data,ad_personalization,analytics_storage'],
                                             ],
                                         ],
                                         [
